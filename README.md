@@ -6,13 +6,13 @@ A hands-on Identity and Access Management (IAM) lab deploying **Keycloak** insid
 
 ## Architecture Overview
 
-![Federated SSO Architecture Diagram](Diagrams/architecturediagram.drawio.png)
+![Federated SSO Architecture Diagram](./Diagrams/architecturediagram.drawio.png)
 
 ### Lab Stack & Components
 * **Identity Provider (IdP):** Keycloak (`Corp-Identity` Realm) running in Docker
 * **Protocol:** OpenID Connect (OIDC) / OAuth 2.0
 * **Multi-Factor Authentication:** TOTP Authenticator App (`Configure OTP` enforced via Realm & User Required Actions)
-* **Configuration Artifact:** Exported realm policy and client configuration ([`Configs/realm-export.json`](Configs/realm-export.json))
+* **Configuration Artifact:** Exported realm policy and client configuration ([`Configs/realm-export.json`](./Configs/realm-export.json))
 
 ---
 
@@ -28,9 +28,9 @@ A hands-on Identity and Access Management (IAM) lab deploying **Keycloak** insid
 ### 1. Federated SSO Login & OIDC ID Token Inspection
 Configured a dedicated `Corp-Identity` realm and test user (`jdoe`), verified end-to-end authentication, and inspected the decoded JSON Web Token (JWT) ID token claims (`iss`, `aud`, `preferred_username`, and role mappings).
 
-![User Login Screen](Screenshots/jdoeloginpage.png)
+![User Login Screen](./Screenshots/jdoeloginpage.png)
 
-![Decoded OIDC ID Token](Screenshots/01b-decoded-id-token.png.png)
+![Decoded OIDC ID Token](./Screenshots/01b-decoded-id-token.png.png)
 
 ---
 
@@ -43,7 +43,7 @@ Configured a dedicated `Corp-Identity` realm and test user (`jdoe`), verified en
 
 | Misconfigured Redirect URI Block | Resolved Redirect URI Allowlist |
 | :---: | :---: |
-| ![Broken Redirect URI](Screenshots/BrokenURLs.png) | ![Fixed Redirect URI](Screenshots/FIXEDurls.png) |
+| ![Broken Redirect URI](./Screenshots/BrokenURLs.png) | ![Fixed Redirect URI](./Screenshots/FIXEDurls.png) |
 
 ---
 
@@ -54,7 +54,7 @@ Configured a dedicated `Corp-Identity` realm and test user (`jdoe`), verified en
 
 | Empty Web Origins Configuration | Browser DevTools CORS Console Error | Restored Web Origins |
 | :---: | :---: | :---: |
-| ![Broken Web Origins](Screenshots/BrokenweboriginsCORS.png) | ![CORS Console Error](Screenshots/BrokenCorserror.png) | ![Fixed CORS Issue](Screenshots/FixedCORSissue%20(2).png) |
+| ![Broken Web Origins](./Screenshots/BrokenweboriginsCORS.png) | ![CORS Console Error](./Screenshots/BrokenCorserror.png) | ![Fixed CORS Issue](./Screenshots/FixedCORSissue%20(2).png) |
 
 ---
 
@@ -64,11 +64,11 @@ Configured a dedicated `Corp-Identity` realm and test user (`jdoe`), verified en
 
 | Revoked User Session | Enforced TOTP MFA Enrollment |
 | :---: | :---: |
-| ![Session Revoked](Screenshots/SessionsRevoked.png) | ![MFA Enforced](Screenshots/MFAenforced.png) |
+| ![Session Revoked](./Screenshots/SessionsRevoked.png) | ![MFA Enforced](./Screenshots/MFAenforced.png) |
 
 ---
 
 ## How to Reproduce This Lab
-1. Launch Keycloak in Docker and import [`Configs/realm-export.json`](Configs/realm-export.json) into a new realm named `Corp-Identity`.
+1. Launch Keycloak in Docker and import [`Configs/realm-export.json`](./Configs/realm-export.json) into a new realm named `Corp-Identity`.
 2. Navigate to `http://localhost:8080/realms/Corp-Identity/account` and authenticate using test user `jdoe`.
 3. Complete TOTP enrollment using Google Authenticator or Microsoft Authenticator when prompted.
