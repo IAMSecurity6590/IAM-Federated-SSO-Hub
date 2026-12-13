@@ -43,7 +43,7 @@ Configured a dedicated `Corp-Identity` realm and test user (`jdoe`), verified en
 
 | Misconfigured Redirect URI Block | Resolved Redirect URI Allowlist |
 | :---: | :---: |
-| ![Broken Redirect URI](./Screenshots/BrokenURLs.png) | ![Fixed Redirect URI](./Screenshots/FIXEDurls.png) |
+| ![Broken Redirect URI](./Screenshots/BrokenURLS.png) | ![Fixed Redirect URI](./Screenshots/FIXEDurls.png) |
 
 ---
 
